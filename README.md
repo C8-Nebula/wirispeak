@@ -4,6 +4,10 @@ Implement exactly the screenshot and nothing else
 
 This project was built with [Lovable](https://lovable.dev).
 
+Informe de evaluación de WiriSpeak [informe_evaluacion_wirispeak.md](./informe_evaluacion_wirispeak.md)
+
+Página publica [Visita Aquí](https://wiri-speak-evidence.lovable.app)
+
 ## Build with Lovable
 
 Continue developing this project in the [Lovable editor](https://lovable.dev/projects/cdacac56-fc0b-4df9-b337-3b642c155437).
