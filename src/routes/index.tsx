@@ -12,7 +12,7 @@ import { z } from "zod";
 import { ChatPanel } from "@/components/wiri/chat";
 import { EvaluationPanel } from "@/components/wiri/evaluation";
 export const Route = createFileRoute("/")({
-  validateSearch: z.object({ tab: z.string().optional() }),
+  validateSearch: z.object({ tab: z.string().optional(), view: z.string().optional() }),
   head: () => ({
     meta: [
       { title: "WiriSpeak · Tu compañero de inglés" },
@@ -33,7 +33,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 function Index() {
-  const { tab } = Route.useSearch();
+  const { tab, view } = Route.useSearch();
   const evaluation = tab === "evaluation";
   const hydrated = useHydrated();
   return (
@@ -84,7 +84,7 @@ function Index() {
           <ChatPanel />
         </div>
         <div hidden={!evaluation}>
-          <EvaluationPanel />
+          <EvaluationPanel view={view} />
         </div>
         <div className="support-grid">
           <details className="support-card">

@@ -39,3 +39,4 @@ use the editor.
 - Drain chat text before displaying it so the shared privacy filter covers details split across stream chunks; retain visible progress throughout generation.
 - Keep original HTML addresses as redirects to the functioning chat, so imported links remain usable.
 - Exclude generated Gateway declarations from lint formatting; regenerate them only with the Gateway CLI.
+- Keep evaluation activity selection in URL search state and plain-language guide copy separate from evaluation execution logic, so presentation changes never alter verdicts.
