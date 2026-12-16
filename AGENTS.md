@@ -28,3 +28,14 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## WiriSpeak architecture
+- Keep the imported WiriSpeak identity and RIWI coach assistance; preserve its learning context during future changes.
+- Keep model calls in `src/lib/ai.server.ts`, reached by the app's NDJSON route; credentials never enter client code.
+- Use shared client-safe privacy and evaluation rules in `src/lib/responsible-ai.ts`, with rule tests in `src/test` to prevent unsupported compliance claims.
+- Keep chat and evaluation state in React memory only; this app requires session-only history, not persistent conversation storage.
+- Ground source links only in actual web-search citation events, not model-written URLs, to prevent fabricated references.
+- Compose chat with installed AI Elements and add only compatible button sizes when their primitives need them.
+- Drain chat text before displaying it so the shared privacy filter covers details split across stream chunks; retain visible progress throughout generation.
+- Keep original HTML addresses as redirects to the functioning chat, so imported links remain usable.
+- Exclude generated Gateway declarations from lint formatting; regenerate them only with the Gateway CLI.

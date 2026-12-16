@@ -10,33 +10,102 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CargandoDothtmlRouteImport } from './routes/cargando[.]html'
+import { Route as ErrorDothtmlRouteImport } from './routes/error[.]html'
+import { Route as IndexDothtmlRouteImport } from './routes/index[.]html'
+import { Route as RespuestaDothtmlRouteImport } from './routes/respuesta[.]html'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CargandoDothtmlRoute = CargandoDothtmlRouteImport.update({
+  id: '/cargando.html',
+  path: '/cargando.html',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ErrorDothtmlRoute = ErrorDothtmlRouteImport.update({
+  id: '/error.html',
+  path: '/error.html',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IndexDothtmlRoute = IndexDothtmlRouteImport.update({
+  id: '/index.html',
+  path: '/index.html',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RespuestaDothtmlRoute = RespuestaDothtmlRouteImport.update({
+  id: '/respuesta.html',
+  path: '/respuesta.html',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cargando.html': typeof CargandoDothtmlRoute
+  '/error.html': typeof ErrorDothtmlRoute
+  '/index.html': typeof IndexDothtmlRoute
+  '/respuesta.html': typeof RespuestaDothtmlRoute
+  '/api/chat': typeof ApiChatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cargando.html': typeof CargandoDothtmlRoute
+  '/error.html': typeof ErrorDothtmlRoute
+  '/index.html': typeof IndexDothtmlRoute
+  '/respuesta.html': typeof RespuestaDothtmlRoute
+  '/api/chat': typeof ApiChatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cargando.html': typeof CargandoDothtmlRoute
+  '/error.html': typeof ErrorDothtmlRoute
+  '/index.html': typeof IndexDothtmlRoute
+  '/respuesta.html': typeof RespuestaDothtmlRoute
+  '/api/chat': typeof ApiChatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/cargando.html'
+    | '/error.html'
+    | '/index.html'
+    | '/respuesta.html'
+    | '/api/chat'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/cargando.html'
+    | '/error.html'
+    | '/index.html'
+    | '/respuesta.html'
+    | '/api/chat'
+  id:
+    | '__root__'
+    | '/'
+    | '/cargando.html'
+    | '/error.html'
+    | '/index.html'
+    | '/respuesta.html'
+    | '/api/chat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CargandoDothtmlRoute: typeof CargandoDothtmlRoute
+  ErrorDothtmlRoute: typeof ErrorDothtmlRoute
+  IndexDothtmlRoute: typeof IndexDothtmlRoute
+  RespuestaDothtmlRoute: typeof RespuestaDothtmlRoute
+  ApiChatRoute: typeof ApiChatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +117,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cargando.html': {
+      id: '/cargando.html'
+      path: '/cargando.html'
+      fullPath: '/cargando.html'
+      preLoaderRoute: typeof CargandoDothtmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/error.html': {
+      id: '/error.html'
+      path: '/error.html'
+      fullPath: '/error.html'
+      preLoaderRoute: typeof ErrorDothtmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/index.html': {
+      id: '/index.html'
+      path: '/index.html'
+      fullPath: '/index.html'
+      preLoaderRoute: typeof IndexDothtmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/respuesta.html': {
+      id: '/respuesta.html'
+      path: '/respuesta.html'
+      fullPath: '/respuesta.html'
+      preLoaderRoute: typeof RespuestaDothtmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CargandoDothtmlRoute: CargandoDothtmlRoute,
+  ErrorDothtmlRoute: ErrorDothtmlRoute,
+  IndexDothtmlRoute: IndexDothtmlRoute,
+  RespuestaDothtmlRoute: RespuestaDothtmlRoute,
+  ApiChatRoute: ApiChatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,0 +1,49 @@
+{
+  "source": "code-archive",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "HTML/CSS estáticos",
+      "outcome": "Recrear WiriSpeak conservando identidad y coach",
+      "status": "verified",
+      "next_action": "Ninguna"
+    },
+    {
+      "capability": "AI",
+      "source": "No hay JavaScript ni API",
+      "outcome": "Conectar IA real desde servidor",
+      "status": "verified",
+      "next_action": "Ninguna"
+    },
+    {
+      "capability": "routes",
+      "source": "index, cargando, respuesta, error",
+      "outcome": "Integrar estados reales y conservar accesos antiguos",
+      "status": "verified",
+      "next_action": "Ninguna"
+    },
+    {
+      "capability": "schema/records/auth/storage/providers/endpoints/callbacks/webhooks/schedules/secrets",
+      "source": "No detectados en los archivos completos",
+      "outcome": "No requiere migración de datos ni cuentas",
+      "status": "not-applicable",
+      "next_action": "Ninguna"
+    },
+    {
+      "capability": "verification",
+      "source": "Maqueta de respuesta fija",
+      "outcome": "Comprobar chat, evaluación y móvil",
+      "status": "verified",
+      "next_action": "Ninguna"
+    }
+  ],
+  "verification": {
+    "preview": "Chat real, historial, consentimiento, datos protegidos, advertencias, citas de búsqueda, manejo de error, redirects, móvil y evaluación repetida verificados con navegador.",
+    "tests": "11 pruebas aprobadas; lint sin errores; compilación OK.",
+    "limitations": [
+      "Sesgos inconclusos: NO VERIFICADO; no certifica ausencia de sesgos.",
+      "British Council devolvió 403 al comprobar directamente; citas reales del buscador, acceso HTTP directo no verificado.",
+      "No publicado."
+    ]
+  }
+}
